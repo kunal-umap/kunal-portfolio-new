@@ -177,16 +177,17 @@ The app trusts `X-Forwarded-For` only from private-network proxies, so per-IP ra
 
 To get an email whenever a message arrives, set `NOTIFY_ENABLED=true` and the `SMTP_*` values in `.env` (Gmail works with an app password). Reply-To is set to the sender, so replying is one click.
 
-### Frontend → Vercel / Netlify / any static host
+### Frontend → GitHub Pages / Vercel / Netlify
 
 ```bash
 VITE_API_URL=https://api.yourdomain.com npm run build    # outputs dist/
 ```
 
+- **GitHub Pages:** this repository builds for `https://kunal-umap.github.io/kunal-portfolio-new/`. In repository **Settings → Pages**, choose **GitHub Actions**. Add the Actions variable `VITE_API_URL` with your public HTTPS API URL; the workflow builds and publishes `dist/`, including a `404.html` fallback for `/admin`.
 - **Vercel:** import the repo, set the `VITE_API_URL` environment variable. `vercel.json` handles the `/admin` route and security headers.
 - **Netlify:** build command `npm run build`, publish directory `dist`, same env var. `public/_redirects` handles `/admin`.
 
-Then add the frontend's URL to `CORS_ALLOWED_ORIGINS` in the backend `.env` and restart the API.
+Then add the frontend's URL (for GitHub Pages, `https://kunal-umap.github.io`) to `CORS_ALLOWED_ORIGINS` in the backend `.env` and restart the API. `GITHUB_PAGES=true` is set only by the Pages workflow, so local development keeps using the root path.
 
 ---
 

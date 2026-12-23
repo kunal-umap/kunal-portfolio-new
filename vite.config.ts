@@ -1,8 +1,10 @@
+import { env } from "node:process";
 import tailwindcss from "@tailwindcss/vite";
 import react from "@vitejs/plugin-react";
 import { defineConfig } from "vite";
 
 export default defineConfig({
+  base: env.GITHUB_PAGES === "true" ? "/kunal-portfolio-new/" : "/",
   plugins: [react(), tailwindcss()],
   server: {
     port: 3000,
