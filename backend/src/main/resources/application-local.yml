@@ -1,0 +1,16 @@
+# Zero-setup local run:  ./mvnw spring-boot:run -Dspring-boot.run.profiles=local
+# Uses an in-memory H2 database (data is lost on restart) and dev-only secrets.
+spring:
+  datasource:
+    url: jdbc:h2:mem:portfolio;MODE=PostgreSQL;DATABASE_TO_LOWER=TRUE;DB_CLOSE_DELAY=-1
+    username: sa
+    password:
+
+app:
+  cors:
+    allowed-origins: http://localhost:3000,http://127.0.0.1:3000
+  admin:
+    username: admin
+    password: local-dev-password
+  privacy:
+    ip-hash-secret: local-dev-ip-hash-secret

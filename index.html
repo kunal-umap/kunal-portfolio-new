@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en" data-design="minimal">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>Kunal Umap — Software Developer</title>
+    <meta name="description" content="Kunal Umap is a software developer building Java, Spring Boot and event-driven microservices. Experience, projects and a direct line to get in touch." />
+    <meta name="author" content="Kunal Umap" />
+    <meta name="theme-color" content="#f6f4ef" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Kunal Umap — Software Developer" />
+    <meta property="og:description" content="Backend systems, Spring Boot microservices and the occasional 3D experiment." />
+    <meta name="twitter:card" content="summary" />
+
+    <!-- Apply the saved design + colour mode before first paint to avoid a flash. Keys match src/config/designs.ts. -->
+    <script>
+      (function () {
+        try {
+          var d = new URLSearchParams(location.search).get("design") || localStorage.getItem("pf-design");
+          if (d === "minimal" || d === "futuristic" || d === "immersive" || d === "explore") document.documentElement.dataset.design = d;
+          var m = localStorage.getItem("pf-mode");
+          if (m === "dark" || (!m && matchMedia("(prefers-color-scheme: dark)").matches)) document.documentElement.classList.add("dark");
+        } catch (e) {}
+      })();
+    </script>
+    <!--
+      Loader shown only while the JS bundle downloads. Pure CSS, ~1 KB. It fades in after
+      300 ms, so on a normal connection nobody ever sees it. React replaces it on mount.
+      The same classes are reused by <PageLoader /> when a design chunk is being fetched.
+    -->
+    <style>
+      html { --l-bg: #f6f4ef; --l-fg: #1c1b19; --l-ac: #b9450f; background: var(--l-bg); }
+      html.dark { --l-bg: #131312; --l-fg: #ecebe6; --l-ac: #f08a4b; }
+      html[data-design="futuristic"] { --l-bg: #e9eff4; --l-fg: #0b1626; --l-ac: #008f7a; }
+      html[data-design="futuristic"].dark { --l-bg: #05080f; --l-fg: #d9e6f2; --l-ac: #3cf0c8; }
+      html[data-design="immersive"] { --l-bg: #f5f3ff; --l-fg: #1b1433; --l-ac: #7c3aed; }
+      html[data-design="immersive"].dark { --l-bg: #09060f; --l-fg: #f3f0ff; --l-ac: #a78bfa; }
+      html[data-design="explore"] { --l-bg: #dff1ff; --l-fg: #14213d; --l-ac: #ff6b35; }
+      html[data-design="explore"].dark { --l-bg: #0b1026; --l-fg: #eef2ff; --l-ac: #ffb347; }
+      .app-loader { position: fixed; inset: 0; display: grid; place-items: center; background: var(--l-bg);
+        opacity: 0; animation: app-loader-in .4s ease .3s forwards; }
+      .app-loader__mark { position: relative; width: 56px; height: 56px; display: grid; place-items: center;
+        font: italic 600 18px/1 Georgia, serif; color: var(--l-fg); letter-spacing: .02em; }
+      .app-loader__mark::before { content: ""; position: absolute; inset: 0; border-radius: 50%;
+        border: 2px solid color-mix(in srgb, var(--l-fg) 12%, transparent); border-top-color: var(--l-ac);
+        animation: app-loader-spin .8s linear infinite; }
+      @keyframes app-loader-in { to { opacity: 1; } }
+      @keyframes app-loader-spin { to { transform: rotate(360deg); } }
+      @media (prefers-reduced-motion: reduce) { .app-loader__mark::before { animation-duration: 2.4s; } }
+    </style>
+  </head>
+  <body>
+    <noscript>This site needs JavaScript. You can reach Kunal at kunalgumap@gmail.com.</noscript>
+    <div id="root">
+      <div class="app-loader" role="status" aria-label="Loading"><span class="app-loader__mark">ku</span></div>
+    </div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

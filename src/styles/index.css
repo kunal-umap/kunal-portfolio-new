@@ -1,0 +1,246 @@
+/* Self-hosted variable fonts: no third-party font requests, only used faces are downloaded. */
+@import "@fontsource-variable/inter";
+@import "@fontsource-variable/fraunces";
+@import "@fontsource-variable/space-grotesk";
+@import "@fontsource-variable/jetbrains-mono";
+@import "@fontsource-variable/sora";
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+/* Short viewports: phones in landscape. Width breakpoints alone get these wrong. */
+@custom-variant short (@media (max-height: 500px));
+
+/*
+ * Semantic tokens. Components only ever use these names (bg-bg, text-muted, border-line...);
+ * each design below decides what they mean in light and dark mode.
+ */
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-fg: var(--fg);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-accent: var(--accent);
+  --color-accent-2: var(--accent-2);
+  --color-on-accent: var(--on-accent);
+
+  --font-sans: "Inter Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: "Fraunces Variable", ui-serif, Georgia, serif;
+  --font-grotesk: "Space Grotesk Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono Variable", ui-monospace, SFMono-Regular, Menlo, monospace;
+  --font-display: "Sora Variable", ui-sans-serif, system-ui, sans-serif;
+}
+
+/* ---------- Minimal: warm paper, ink, one burnt-orange accent ---------- */
+:root,
+[data-design="minimal"] {
+  --bg: #f6f4ef;
+  --surface: #efece5;
+  --fg: #1c1b19;
+  --muted: #6b675f;
+  --line: #dcd7cc;
+  --accent: #b9450f;
+  --accent-2: #1c1b19;
+  --on-accent: #fff;
+}
+[data-design="minimal"].dark {
+  --bg: #131312;
+  --surface: #1b1b19;
+  --fg: #ecebe6;
+  --muted: #98948b;
+  --line: #2d2c29;
+  --accent: #f08a4b;
+  --accent-2: #ecebe6;
+  --on-accent: #131312;
+}
+
+/* ---------- Futuristic: deep navy HUD / pale blueprint ---------- */
+[data-design="futuristic"] {
+  --bg: #e9eff4;
+  --surface: #f5f8fb;
+  --fg: #0b1626;
+  --muted: #51627a;
+  --line: rgb(11 22 38 / 0.14);
+  --accent: #008f7a;
+  --accent-2: #d0215f;
+  --on-accent: #fff;
+  --grid: rgb(0 143 122 / 0.09);
+}
+[data-design="futuristic"].dark {
+  --bg: #05080f;
+  --surface: #0a101b;
+  --fg: #d9e6f2;
+  --muted: #6f819a;
+  --line: rgb(94 234 212 / 0.14);
+  --accent: #3cf0c8;
+  --accent-2: #ff4d8d;
+  --on-accent: #03110e;
+  --grid: rgb(60 240 200 / 0.06);
+}
+
+/* ---------- Immersive: violet night / lavender morning ---------- */
+[data-design="immersive"] {
+  --bg: #f5f3ff;
+  --surface: rgb(255 255 255 / 0.6);
+  --fg: #1b1433;
+  --muted: #5f5780;
+  --line: rgb(76 29 149 / 0.14);
+  --accent: #7c3aed;
+  --accent-2: #db2777;
+  --on-accent: #fff;
+}
+[data-design="immersive"].dark {
+  --bg: #09060f;
+  --surface: rgb(24 18 40 / 0.55);
+  --fg: #f3f0ff;
+  --muted: #a39cbf;
+  --line: rgb(196 181 253 / 0.14);
+  --accent: #a78bfa;
+  --accent-2: #f472b6;
+  --on-accent: #0b0614;
+}
+
+/* ---------- Explore: playful game UI over a day / night sky ---------- */
+[data-design="explore"] {
+  --bg: #eaf6ff;
+  --surface: rgb(255 255 255 / 0.88);
+  --fg: #14213d;
+  --muted: #52607a;
+  --line: rgb(20 33 61 / 0.12);
+  --accent: #ff6b35;
+  --accent-2: #1fa99c;
+  --on-accent: #fff;
+  --sky-top: #5fb4ff;
+  --sky-bottom: #dff1ff;
+}
+[data-design="explore"].dark {
+  --bg: #0b1026;
+  --surface: rgb(17 24 52 / 0.88);
+  --fg: #eef2ff;
+  --muted: #9aa6c8;
+  --line: rgb(238 242 255 / 0.14);
+  --accent: #ffb347;
+  --accent-2: #2ec4b6;
+  --on-accent: #1a1205;
+  --sky-top: #050816;
+  --sky-bottom: #1b2250;
+}
+
+html {
+  background: var(--bg);
+  color: var(--fg);
+  scroll-behavior: smooth;
+  scroll-padding-top: 5rem;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+body {
+  margin: 0;
+  min-height: 100dvh;
+  overflow-x: hidden;
+  font-family: var(--font-sans);
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+::selection {
+  background: var(--accent);
+  color: var(--on-accent);
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* ---------- Futuristic-only effects ---------- */
+.hud-grid {
+  background-image:
+    linear-gradient(var(--grid) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+.hud-frame {
+  position: relative;
+}
+.hud-frame::before,
+.hud-frame::after {
+  content: "";
+  position: absolute;
+  width: 14px;
+  height: 14px;
+  border-color: var(--accent);
+  border-style: solid;
+  pointer-events: none;
+  transition: width 0.25s ease, height 0.25s ease;
+}
+.hud-frame::before {
+  top: -1px;
+  left: -1px;
+  border-width: 1px 0 0 1px;
+}
+.hud-frame::after {
+  bottom: -1px;
+  right: -1px;
+  border-width: 0 1px 1px 0;
+}
+.hud-frame:hover::before,
+.hud-frame:hover::after {
+  width: 28px;
+  height: 28px;
+}
+
+@keyframes scan {
+  from { transform: translateY(-100%); }
+  to { transform: translateY(100vh); }
+}
+.scanline {
+  animation: scan 7s linear infinite;
+}
+
+@keyframes blink {
+  50% { opacity: 0; }
+}
+.caret::after {
+  content: "▍";
+  margin-left: 2px;
+  color: var(--accent);
+  animation: blink 1s steps(1) infinite;
+}
+
+/* ---------- Immersive-only effects ---------- */
+.glass {
+  background: var(--surface);
+  backdrop-filter: blur(18px) saturate(140%);
+  -webkit-backdrop-filter: blur(18px) saturate(140%);
+  border: 1px solid var(--line);
+}
+
+.text-gradient {
+  background: linear-gradient(100deg, var(--fg) 20%, var(--accent) 55%, var(--accent-2) 90%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.no-scrollbar {
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
