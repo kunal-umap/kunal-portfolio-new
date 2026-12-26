@@ -57,8 +57,8 @@ export const profile: Profile = {
 
   // Fill these in — links with an empty url are not rendered.
   socials: [
-    { label: "GitHub", url: "" },
-    { label: "LinkedIn", url: "" },
+    { label: "GitHub", url: "https://github.com/kunal-umap/kunal-portfolio-new" },
+    { label: "LinkedIn", url: "https://www.linkedin.com/in/kunal-umap/" },
     { label: "LeetCode", url: "" },
   ],
 
