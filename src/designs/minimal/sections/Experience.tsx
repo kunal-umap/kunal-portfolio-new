@@ -4,7 +4,7 @@ import type { Role } from "../../../types/profile";
 import { Reveal } from "../components/Reveal";
 import { SectionBlock } from "../components/SectionBlock";
 
-const PREVIEW_COUNT = 3;
+const PREVIEW_COUNT = 2;
 
 function RoleEntry({ role }: { role: Role }) {
   const [expanded, setExpanded] = useState(false);

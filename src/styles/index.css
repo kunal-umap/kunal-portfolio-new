@@ -9,6 +9,8 @@
 @custom-variant dark (&:where(.dark, .dark *));
 /* Short viewports: phones in landscape. Width breakpoints alone get these wrong. */
 @custom-variant short (@media (max-height: 500px));
+/* Immersive: viewports where the 3D orb sits beside the headline (matches Scene.tsx "wide": aspect > 8 / 5.8). */
+@custom-variant orb-wide (@media (min-aspect-ratio: 138/100));
 
 /*
  * Semantic tokens. Components only ever use these names (bg-bg, text-muted, border-line...);
@@ -221,6 +223,51 @@ body {
   margin-left: 2px;
   color: var(--accent);
   animation: blink 1s steps(1) infinite;
+}
+
+/* Images inside the HUD: monochrome, tinted with the accent, fine scanlines; full colour on hover. */
+.hud-image {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+.hud-image img {
+  filter: grayscale(1) contrast(1.1);
+  transition: filter 0.5s ease, transform 0.7s ease;
+}
+.hud-image::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: var(--accent);
+  mix-blend-mode: color;
+  opacity: 0.85;
+  pointer-events: none;
+  transition: opacity 0.5s ease;
+}
+.hud-image::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  background: repeating-linear-gradient(to bottom, rgb(0 0 0 / 0.18) 0 1px, transparent 1px 3px);
+  pointer-events: none;
+}
+.group:hover .hud-image img,
+.hud-image:hover img {
+  filter: none;
+}
+.group:hover .hud-image::before,
+.hud-image:hover::before {
+  opacity: 0;
+}
+@keyframes scan-box {
+  from { top: -10%; }
+  to { top: 110%; }
+}
+.scan-box {
+  animation: scan-box 3.5s linear infinite;
 }
 
 /* ---------- Immersive-only effects ---------- */

@@ -73,3 +73,7 @@ export const worldPalettes = {
 } as const;
 
 export type WorldPalette = (typeof worldPalettes)[keyof typeof worldPalettes];
+
+/** One colour per project (cycled): the floating shape on its Workshop pedestal and its badge in panels and the popup. */
+export const PROJECT_COLORS = ["#ff6b6b", "#4dabf7", "#51cf66", "#ffa94d", "#b07cff"];
+export const projectColor = (i: number) => PROJECT_COLORS[i % PROJECT_COLORS.length];

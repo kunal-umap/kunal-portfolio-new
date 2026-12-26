@@ -1,6 +1,7 @@
 import { motion } from "motion/react";
 import { ArrowRight, Mouse } from "lucide-react";
 import { profile } from "../../../data/profile";
+import { HeroPortraitInline } from "../components/HeroPortrait";
 import { Magnetic } from "../components/Magnetic";
 import { OrbHint } from "../components/OrbHint";
 
@@ -28,6 +29,7 @@ function SplitReveal({ text, delay = 0 }: { text: string; delay?: number }) {
 export function Hero() {
   return (
     <section id="top" className="relative flex min-h-dvh flex-col justify-center pb-20 pt-28">
+      <HeroPortraitInline />
       <motion.p
         initial={{ opacity: 0, y: 10 }}
         animate={{ opacity: 1, y: 0 }}

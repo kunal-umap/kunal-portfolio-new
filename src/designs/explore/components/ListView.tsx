@@ -23,9 +23,12 @@ export function ListView({ onClose }: { onClose: () => void }) {
       className="fixed inset-0 z-[70] overflow-y-auto overscroll-contain bg-bg"
     >
       <div className="sticky top-0 z-10 flex items-center justify-between border-b border-line bg-bg/90 px-5 py-3 backdrop-blur">
-        <div>
+        <div className="flex min-w-0 items-center gap-3">
+          <img src={profile.photo} alt="" className="size-10 shrink-0 rounded-full border-2 border-accent bg-accent/20 object-cover" />
+          <div className="min-w-0">
           <p className="font-display text-lg font-bold leading-tight">{profile.name}</p>
-          <p className="text-xs text-muted">{profile.role} · {profile.location}</p>
+          <p className="truncate text-xs text-muted">{profile.role} · {profile.location}</p>
+          </div>
         </div>
         <button type="button" onClick={onClose} className="flex items-center gap-2 rounded-full bg-fg/10 px-4 py-2 text-sm font-semibold">
           <X className="size-4" aria-hidden /> Back to the planet

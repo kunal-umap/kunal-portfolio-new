@@ -6,6 +6,21 @@ export function About() {
   const { education } = profile;
   return (
     <div className="space-y-5">
+      {/* Sticker-style portrait, like a driver's card */}
+      <div className="flex items-center gap-4">
+        <img
+          src={profile.photo}
+          alt={`Portrait of ${profile.name}`}
+          width={1600}
+          height={1600}
+          className="size-24 shrink-0 -rotate-3 rounded-2xl border-4 border-white bg-gradient-to-b from-[#ffd8c2] to-[#ff9f7a] object-cover shadow-[0_4px_0_0_rgb(0_0_0/0.2)] dark:border-fg/80"
+        />
+        <div>
+          <p className="font-display text-lg font-bold leading-tight">{profile.name}</p>
+          <p className="text-sm text-muted">{profile.role}</p>
+          <p className="mt-1 inline-block rounded-full bg-accent-2/15 px-2.5 py-0.5 text-xs font-semibold text-accent-2">{profile.location}</p>
+        </div>
+      </div>
       {profile.about.map((p, i) => (
         <p key={i} className={i === 0 ? "text-fg" : "text-muted"}>
           {p}

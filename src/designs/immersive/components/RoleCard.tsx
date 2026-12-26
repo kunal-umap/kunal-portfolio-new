@@ -3,7 +3,7 @@ import { ChevronDown } from "lucide-react";
 import type { Role } from "../../../types/profile";
 import { cn } from "../../../utils/cn";
 
-const PREVIEW = 4;
+const PREVIEW = 2;
 
 export function RoleCard({ role }: { role: Role }) {
   const [expanded, setExpanded] = useState(false);

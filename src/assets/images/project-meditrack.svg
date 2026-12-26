@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" role="img" aria-label="MediTrack dashboard placeholder">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#dff3ef"/><stop offset="1" stop-color="#c4e6df"/></linearGradient>
+    <linearGradient id="area" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#14b8a6" stop-opacity="0.35"/><stop offset="1" stop-color="#14b8a6" stop-opacity="0"/></linearGradient>
+  </defs>
+  <rect width="1600" height="1000" fill="url(#bg)"/>
+  <g transform="translate(120 90)">
+    <rect width="1360" height="900" rx="24" fill="#fff"/>
+    <!-- sidebar -->
+    <rect width="240" height="900" rx="24" fill="#0f3d3a"/>
+    <rect x="216" width="24" height="900" fill="#0f3d3a"/>
+    <circle cx="64" cy="72" r="22" fill="#2dd4bf"/>
+    <rect x="98" y="62" width="100" height="20" rx="10" fill="#e6fffb" opacity="0.9"/>
+    <g fill="#e6fffb" opacity="0.35">
+      <rect x="42" y="170" width="156" height="18" rx="9"/><rect x="42" y="230" width="120" height="18" rx="9"/>
+      <rect x="42" y="290" width="140" height="18" rx="9"/><rect x="42" y="350" width="110" height="18" rx="9"/>
+    </g>
+    <rect x="26" y="156" width="188" height="46" rx="12" fill="#2dd4bf" opacity="0.18"/>
+    <!-- header -->
+    <rect x="300" y="56" width="320" height="30" rx="15" fill="#0f3d3a"/>
+    <rect x="300" y="104" width="220" height="16" rx="8" fill="#94a3b8"/>
+    <circle cx="1290" cy="76" r="28" fill="#cbd5e1"/>
+    <!-- stat cards -->
+    <g font-family="Helvetica, Arial, sans-serif">
+      <rect x="300" y="160" width="300" height="150" rx="18" fill="#f0fdfa"/>
+      <rect x="330" y="190" width="120" height="14" rx="7" fill="#94a3b8"/>
+      <text x="330" y="270" font-size="56" font-weight="700" fill="#0f766e">112</text>
+      <rect x="630" y="160" width="300" height="150" rx="18" fill="#fff7ed"/>
+      <rect x="660" y="190" width="140" height="14" rx="7" fill="#94a3b8"/>
+      <text x="660" y="270" font-size="56" font-weight="700" fill="#c2410c">6.4%</text>
+      <rect x="960" y="160" width="360" height="150" rx="18" fill="#eff6ff"/>
+      <rect x="990" y="190" width="110" height="14" rx="7" fill="#94a3b8"/>
+      <text x="990" y="270" font-size="56" font-weight="700" fill="#1d4ed8">28d</text>
+    </g>
+    <!-- chart -->
+    <rect x="300" y="350" width="660" height="500" rx="18" fill="#f8fafc"/>
+    <g stroke="#e2e8f0" stroke-width="2">
+      <line x1="340" y1="460" x2="920" y2="460"/><line x1="340" y1="570" x2="920" y2="570"/><line x1="340" y1="680" x2="920" y2="680"/><line x1="340" y1="790" x2="920" y2="790"/>
+    </g>
+    <rect x="340" y="385" width="200" height="18" rx="9" fill="#334155"/>
+    <path d="M340 700 L420 640 L500 660 L580 560 L660 600 L740 500 L820 540 L920 470 L920 800 L340 800 Z" fill="url(#area)"/>
+    <path d="M340 700 L420 640 L500 660 L580 560 L660 600 L740 500 L820 540 L920 470" fill="none" stroke="#0d9488" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/>
+    <g fill="#fff" stroke="#0d9488" stroke-width="5">
+      <circle cx="580" cy="560" r="10"/><circle cx="740" cy="500" r="10"/><circle cx="920" cy="470" r="10"/>
+    </g>
+    <!-- readings list -->
+    <rect x="1000" y="350" width="320" height="500" rx="18" fill="#f8fafc"/>
+    <rect x="1030" y="385" width="150" height="18" rx="9" fill="#334155"/>
+    <g>
+      <circle cx="1050" cy="460" r="16" fill="#5eead4"/><rect x="1080" y="450" width="140" height="14" rx="7" fill="#cbd5e1"/><rect x="1250" y="450" width="40" height="14" rx="7" fill="#0d9488"/>
+      <circle cx="1050" cy="540" r="16" fill="#fdba74"/><rect x="1080" y="530" width="120" height="14" rx="7" fill="#cbd5e1"/><rect x="1250" y="530" width="40" height="14" rx="7" fill="#ea580c"/>
+      <circle cx="1050" cy="620" r="16" fill="#5eead4"/><rect x="1080" y="610" width="150" height="14" rx="7" fill="#cbd5e1"/><rect x="1250" y="610" width="40" height="14" rx="7" fill="#0d9488"/>
+      <circle cx="1050" cy="700" r="16" fill="#93c5fd"/><rect x="1080" y="690" width="110" height="14" rx="7" fill="#cbd5e1"/><rect x="1250" y="690" width="40" height="14" rx="7" fill="#2563eb"/>
+      <circle cx="1050" cy="780" r="16" fill="#5eead4"/><rect x="1080" y="770" width="130" height="14" rx="7" fill="#cbd5e1"/><rect x="1250" y="770" width="40" height="14" rx="7" fill="#0d9488"/>
+    </g>
+  </g>
+</svg>

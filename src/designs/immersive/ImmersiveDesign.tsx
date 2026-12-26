@@ -4,6 +4,7 @@ import { motion, useScroll, useSpring } from "motion/react";
 import { Backdrop } from "./components/Backdrop";
 import { CursorFollower } from "./components/CursorFollower";
 import { FloatingNav } from "./components/FloatingNav";
+import { HeroPortraitOverlay } from "./components/HeroPortrait";
 import { VelocityMarquee } from "./components/VelocityMarquee";
 import { Footer } from "./components/Footer";
 
@@ -25,6 +26,7 @@ export default function ImmersiveDesign() {
     <div className="relative min-h-dvh overflow-x-clip font-sans text-fg">
       <motion.div style={{ scaleX: progress }} className="fixed inset-x-0 top-0 z-50 h-0.5 origin-left bg-gradient-to-r from-accent to-accent-2" aria-hidden />
       <Backdrop />
+      <HeroPortraitOverlay />
       <FloatingNav />
       <CursorFollower />
       <main id="main" className="mx-auto max-w-6xl px-5 sm:px-8">

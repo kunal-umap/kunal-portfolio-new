@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" role="img" aria-label="Orchestrator delegating to agents placeholder">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0b1120"/><stop offset="1" stop-color="#1e1b4b"/></linearGradient>
+    <linearGradient id="core" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#818cf8"/><stop offset="1" stop-color="#c084fc"/></linearGradient>
+  </defs>
+  <rect width="1600" height="1000" fill="url(#bg)"/>
+  <g fill="#1e293b" opacity="0.5"><circle cx="200" cy="150" r="3"/><circle cx="1400" cy="220" r="3"/><circle cx="300" cy="820" r="3"/><circle cx="1350" cy="860" r="3"/><circle cx="760" cy="80" r="3"/></g>
+  <!-- links -->
+  <g stroke="#818cf8" stroke-width="3" stroke-dasharray="10 10" fill="none" opacity="0.7">
+    <path d="M800 380 C 800 480, 330 480, 330 600"/>
+    <path d="M800 380 C 800 480, 640 480, 640 600"/>
+    <path d="M800 380 C 800 480, 960 480, 960 600"/>
+    <path d="M800 380 C 800 480, 1270 480, 1270 600"/>
+  </g>
+  <!-- orchestrator -->
+  <g transform="translate(800 260)">
+    <rect x="-200" y="-110" width="400" height="220" rx="28" fill="#111827" stroke="url(#core)" stroke-width="4"/>
+    <circle cx="0" cy="-30" r="42" fill="url(#core)"/>
+    <circle cx="0" cy="-30" r="12" fill="#0b1120"/>
+    <g stroke="#0b1120" stroke-width="5" stroke-linecap="round"><line x1="0" y1="-58" x2="0" y2="-48"/><line x1="0" y1="-12" x2="0" y2="-2"/><line x1="-28" y1="-30" x2="-18" y2="-30"/><line x1="18" y1="-30" x2="28" y2="-30"/></g>
+    <rect x="-110" y="40" width="220" height="20" rx="10" fill="#e2e8f0"/>
+  </g>
+  <!-- agents -->
+  <g font-family="Helvetica, Arial, sans-serif">
+    <g transform="translate(330 690)"><rect x="-130" y="-90" width="260" height="200" rx="22" fill="#111827" stroke="#38bdf8" stroke-width="3"/><circle cy="-30" r="30" fill="#38bdf8" fill-opacity="0.2" stroke="#38bdf8" stroke-width="3"/><g fill="#38bdf8"><rect x="-14" y="-40" width="28" height="4" rx="2"/><rect x="-14" y="-32" width="20" height="4" rx="2"/><rect x="-14" y="-24" width="24" height="4" rx="2"/></g><rect x="-70" y="30" width="140" height="16" rx="8" fill="#cbd5e1"/><rect x="-50" y="58" width="100" height="10" rx="5" fill="#475569"/></g>
+    <g transform="translate(640 690)"><rect x="-130" y="-90" width="260" height="200" rx="22" fill="#111827" stroke="#f59e0b" stroke-width="3"/><circle cy="-30" r="30" fill="#f59e0b" fill-opacity="0.2" stroke="#f59e0b" stroke-width="3"/><path d="M-12 -30 h24 M0 -42 v24" stroke="#f59e0b" stroke-width="5" stroke-linecap="round"/><rect x="-70" y="30" width="140" height="16" rx="8" fill="#cbd5e1"/><rect x="-50" y="58" width="100" height="10" rx="5" fill="#475569"/></g>
+    <g transform="translate(960 690)"><rect x="-130" y="-90" width="260" height="200" rx="22" fill="#111827" stroke="#c084fc" stroke-width="3"/><circle cy="-30" r="30" fill="#c084fc" fill-opacity="0.2" stroke="#c084fc" stroke-width="3"/><path d="M-14 -30 a14 14 0 1 0 4 -10" stroke="#c084fc" stroke-width="5" fill="none" stroke-linecap="round"/><rect x="-70" y="30" width="140" height="16" rx="8" fill="#cbd5e1"/><rect x="-50" y="58" width="100" height="10" rx="5" fill="#475569"/></g>
+    <g transform="translate(1270 690)"><rect x="-130" y="-90" width="260" height="200" rx="22" fill="#111827" stroke="#22c55e" stroke-width="3"/><circle cy="-30" r="30" fill="#22c55e" fill-opacity="0.2" stroke="#22c55e" stroke-width="3"/><path d="M-12 -30 l8 8 l16 -16" stroke="#22c55e" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/><rect x="-70" y="30" width="140" height="16" rx="8" fill="#cbd5e1"/><rect x="-50" y="58" width="100" height="10" rx="5" fill="#475569"/></g>
+  </g>
+  <!-- read-only badge -->
+  <g transform="translate(800 900)"><rect x="-150" y="-26" width="300" height="52" rx="26" fill="#111827" stroke="#334155" stroke-width="2"/><rect x="-110" y="-10" width="22" height="18" rx="4" fill="#94a3b8"/><path d="M-106 -10 v-6 a7 7 0 0 1 14 0 v6" stroke="#94a3b8" stroke-width="3" fill="none"/><rect x="-72" y="-6" width="170" height="12" rx="6" fill="#94a3b8"/></g>
+</svg>

@@ -2,6 +2,7 @@ import { motion } from "motion/react";
 import { ArrowRight, Command } from "lucide-react";
 import { profile } from "../../../data/profile";
 import { ScrambleText } from "../components/ScrambleText";
+import { HudImage } from "../components/HudImage";
 import { Panel } from "../components/Panel";
 
 export function Hero({ onOpenPalette }: { onOpenPalette: () => void }) {
@@ -20,11 +21,35 @@ export function Hero({ onOpenPalette }: { onOpenPalette: () => void }) {
         </span>
       </motion.div>
 
-      <h1 className="mt-6 font-grotesk text-[clamp(3rem,10vw,8.5rem)] font-bold uppercase leading-[0.9] tracking-tighter">
+      <div className="grid items-center gap-10 md:grid-cols-[1fr_14rem] xl:grid-cols-[1fr_17rem]">
+      <div className="min-w-0">
+      <div className="mt-6 flex items-end justify-between gap-4">
+      <h1 className="min-w-0 font-grotesk text-[clamp(3rem,10vw,8.5rem)] font-bold uppercase leading-[0.9] tracking-tighter">
         <ScrambleText text={profile.name.split(" ")[0]} />
         <br />
         <ScrambleText text={profile.name.split(" ").slice(1).join(" ")} delay={250} className="text-transparent [-webkit-text-stroke:1px_var(--fg)]" />
       </h1>
+
+      {/* Phones: a compact operator ID card in the space beside the name (the full card shows from md up). */}
+      <motion.figure
+        initial={{ opacity: 0, scale: 0.94 }}
+        animate={{ opacity: 1, scale: 1 }}
+        transition={{ delay: 0.5, duration: 0.5 }}
+        className="w-[6.5rem] shrink-0 sm:w-32 md:hidden"
+      >
+        <Panel className="p-1.5">
+          <p className="flex items-center justify-between px-0.5 pb-1.5 font-mono text-[8px] uppercase tracking-widest text-muted">
+            <span>id://{profile.initials.toLowerCase()}-01</span>
+            <span className="size-1.5 animate-pulse rounded-full bg-accent" aria-hidden />
+          </p>
+          <div className="relative">
+            <HudImage src={profile.photo} alt={`Portrait of ${profile.name}`} eager className="aspect-[4/5]" />
+            <span className="scan-box pointer-events-none absolute inset-x-0 z-10 h-px bg-accent shadow-[0_0_10px_2px_var(--accent)]" aria-hidden />
+          </div>
+          <figcaption className="px-0.5 pt-1.5 text-center font-mono text-[8px] uppercase tracking-widest text-accent">verified</figcaption>
+        </Panel>
+      </motion.figure>
+      </div>
 
       <motion.p
         initial={{ opacity: 0, y: 8 }}
@@ -39,7 +64,7 @@ export function Hero({ onOpenPalette }: { onOpenPalette: () => void }) {
         initial={{ opacity: 0, y: 8 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ delay: 1.05 }}
-        className="mt-5 max-w-2xl text-base leading-relaxed text-muted md:text-lg"
+        className="mt-5 max-w-xl text-base leading-relaxed text-muted md:text-lg"
       >
         {profile.intro}
       </motion.p>
@@ -57,6 +82,31 @@ export function Hero({ onOpenPalette }: { onOpenPalette: () => void }) {
           <Command className="size-4 text-accent" aria-hidden /> Explore
         </button>
       </motion.div>
+      </div>
+
+      {/* Operator ID card */}
+      <motion.figure
+        initial={{ opacity: 0, scale: 0.96 }}
+        animate={{ opacity: 1, scale: 1 }}
+        transition={{ delay: 0.5, duration: 0.5 }}
+        className="group order-first hidden w-full md:order-none md:block"
+      >
+        <Panel className="p-2">
+          <div className="flex items-center justify-between px-1 pb-2 font-mono text-[10px] uppercase tracking-widest text-muted">
+            <span>id://{profile.initials.toLowerCase()}-01</span>
+            <span className="text-accent">verified</span>
+          </div>
+          <div className="relative">
+            <HudImage src={profile.photo} alt={`Portrait of ${profile.name}`} eager className="aspect-[4/5]" />
+            <span className="scan-box pointer-events-none absolute inset-x-0 z-10 h-px bg-accent shadow-[0_0_12px_2px_var(--accent)]" aria-hidden />
+          </div>
+          <figcaption className="flex items-center justify-between px-1 pt-2 font-mono text-[10px] uppercase tracking-widest text-muted">
+            <span>{profile.location.split(",")[0]}</span>
+            <span>{profile.role.split(" ")[0]}</span>
+          </figcaption>
+        </Panel>
+      </motion.figure>
+      </div>
 
       <motion.dl
         initial="hidden"

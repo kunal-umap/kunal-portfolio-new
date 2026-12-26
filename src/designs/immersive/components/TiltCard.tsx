@@ -3,7 +3,7 @@ import { motion, useMotionValue, useSpring, useTransform } from "motion/react";
 import { cn } from "../../../utils/cn";
 
 /** Card that tilts toward the pointer, with a soft highlight following it. */
-export function TiltCard({ children, className, max = 8 }: { children: ReactNode; className?: string; max?: number }) {
+export function TiltCard({ children, className, innerClassName, max = 8 }: { children: ReactNode; className?: string; innerClassName?: string; max?: number }) {
   const x = useMotionValue(0.5);
   const y = useMotionValue(0.5);
   const rotateX = useSpring(useTransform(y, [0, 1], [max, -max]), { stiffness: 200, damping: 20 });
@@ -30,7 +30,7 @@ export function TiltCard({ children, className, max = 8 }: { children: ReactNode
       className={cn("glass group relative overflow-hidden rounded-3xl", className)}
     >
       <div className="pointer-events-none absolute inset-0 opacity-0 transition-opacity duration-300 [background:radial-gradient(400px_circle_at_var(--gx)_var(--gy),color-mix(in_srgb,var(--accent)_18%,transparent),transparent_60%)] group-hover:opacity-100" />
-      <div className="relative">{children}</div>
+      <div className={cn("relative", innerClassName)}>{children}</div>
     </motion.div>
   );
 }

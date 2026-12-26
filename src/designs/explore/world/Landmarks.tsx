@@ -2,7 +2,8 @@ import { useMemo, useRef, type ReactNode } from "react";
 import { useFrame } from "@react-three/fiber";
 import { Html } from "@react-three/drei";
 import * as THREE from "three";
-import { PLANET_RADIUS, landmarks, type WorldPalette, type ZoneId } from "../game/config";
+import { profile } from "../../../data/profile";
+import { PLANET_RADIUS, landmarks, projectColor, type WorldPalette, type ZoneId } from "../game/config";
 import { placedLandmarks, SPAWN } from "../game/layout";
 import { surfaceQuaternion } from "../game/math";
 
@@ -85,6 +86,27 @@ function Towers({ color, palette }: BuildingProps) {
   );
 }
 
+/** Pedestal x-positions: 1.7 apart for up to three projects, squeezed to fit the hangar's frontage beyond that. */
+const pedestalX = (() => {
+  const n = profile.projects.length;
+  const gap = n <= 3 ? 1.7 : 4.5 / (n - 1);
+  return Array.from({ length: n }, (_, i) => (i - (n - 1) / 2) * gap);
+})();
+
+/** A different floating shape per project, cycling. */
+function ProjectShape({ index }: { index: number }) {
+  switch (index % 4) {
+    case 0:
+      return <icosahedronGeometry args={[0.35, 0]} />;
+    case 1:
+      return <torusGeometry args={[0.3, 0.11, 8, 16]} />;
+    case 2:
+      return <boxGeometry args={[0.45, 0.45, 0.45]} />;
+    default:
+      return <octahedronGeometry args={[0.38, 0]} />;
+  }
+}
+
 function Workshop({ color, palette }: BuildingProps) {
   const items = useRef<THREE.Group>(null!);
   useFrame((_, delta) => {
@@ -104,26 +126,20 @@ function Workshop({ color, palette }: BuildingProps) {
         <boxGeometry args={[1.6, 1.6, 0.05]} />
         {glow(palette, "#ffe9b0")}
       </mesh>
-      {/* One pedestal per project */}
-      {[-1.7, 0, 1.7].map((x) => (
+      {/* One pedestal per project, centred in front of the hangar */}
+      {pedestalX.map((x) => (
         <mesh key={x} position={[x, 0.5, 2.2]}>
           <cylinderGeometry args={[0.35, 0.45, 1, 8]} />
           <meshLambertMaterial color="#e8e2d6" flatShading />
         </mesh>
       ))}
       <group ref={items}>
-        <mesh position={[-1.7, 1.7, 2.2]}>
-          <icosahedronGeometry args={[0.35, 0]} />
-          <meshLambertMaterial color="#ff6b6b" flatShading />
-        </mesh>
-        <mesh position={[0, 1.7, 2.2]}>
-          <torusGeometry args={[0.3, 0.11, 8, 16]} />
-          <meshLambertMaterial color="#4dabf7" flatShading />
-        </mesh>
-        <mesh position={[1.7, 1.7, 2.2]}>
-          <boxGeometry args={[0.45, 0.45, 0.45]} />
-          <meshLambertMaterial color="#51cf66" flatShading />
-        </mesh>
+        {pedestalX.map((x, i) => (
+          <mesh key={x} position={[x, 1.7, 2.2]}>
+            <ProjectShape index={i} />
+            <meshLambertMaterial color={projectColor(i)} flatShading />
+          </mesh>
+        ))}
       </group>
     </group>
   );
